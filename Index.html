@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Pou </title>
+<style>
+  body { margin:0; font-family:Arial; background:black; color:white; text-align:center; overflow:hidden; }
+  .screen { position:absolute; width:100%; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; opacity:0; transition:0.6s; }
+  .active { opacity:1; }
+  h1 { font-size:40px; }.foto { width:200px; border-radius:15px; opacity:0; transform:scale(0.6); } .foto.show { animation:entrada 1.2s ease forwards; } @keyframes entrada { 0%{opacity:0; transform:scale(0.6) rotate(-8deg);} 60%{transform:scale(1.1) rotate(5deg);} 100%{opacity:1; transform:scale(1) rotate(0);} }
+
+button { padding:12px 18px; border:none; border-radius:12px; background:#0077cc; color:white; font-size:15px; margin:6px; }
+
+.floating { position:fixed; bottom:-40px; font-size:28px; animation:up 3.5s linear forwards; } @keyframes up { 100% { transform:translateY(-700px); opacity:0; } }
+
+.typing { font-size:22px; margin-top:10px; } </style>
+
+</head>
+<body><!-- PANTALLAS --><div class="screen active" id="s1"><h1>Hey... <br><small>(toca la pantalla)</small></h1></div>
+<div class="screen" id="s2"><h1>Tengo algo para ti </h1></div>
+<div class="screen" id="s3"><h1>Paola... </h1></div><div class="screen" id="final">
+  <h1> Feliz Cumpleaños Pou </h1>
+  <img src="foto.jpg" class="foto" id="foto">
+  <div class="typing" id="tequiero"></div>
+  <div>
+    <button onclick="spam('')"></button>
+    <button onclick="spam('')"></button>
+    <button onclick="spam('')"></button>
+    <button onclick="mensajeSecreto()"> Sorpresa</button>
+  </div>
+</div><audio id="musica" preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mp3">
+</audio><script>
+// CONTROL MANUAL (tipo historia)
+const screens = ['s1','s2','s3','final'];
+let current = 0;
+
+document.addEventListener('click', avanzar);
+
+function avanzar(){
+  if(current < screens.length - 1){
+    document.getElementById(screens[current]).classList.remove('active');
+    current++;
+    document.getElementById(screens[current]).classList.add('active');
+
+    if(screens[current] === 'final'){
+      iniciarFinal();
+    }
+  }
+}
+
+function iniciarFinal(){
+  document.getElementById('foto').classList.add('show');
+  escribir();
+  document.getElementById('musica').play();
+}
+
+// EFECTOS
+function spam(e){
+  for(let i=0;i<18;i++){
+    setTimeout(()=>crear(e), i*90);
+  }
+}
+
+function crear(e){
+  const el=document.createElement('div');
+  el.className='floating';
+  el.style.left=Math.random()*window.innerWidth+'px';
+  el.innerHTML=e;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),3500);
+}
+
+// TEXTO
+const texto = "Te quiero mucho Pou ";
+let i=0;
+function escribir(){
+  if(i<texto.length){
+    document.getElementById('tequiero').innerHTML += texto.charAt(i);
+    i++;
+    setTimeout(escribir,70);
+  }
+}
+
+// MENSAJE
+function mensajeSecreto(){
+  alert("Paola  eres mi gran compañía desde la primera vez que salimos hasta ahora todos los días son muy divertidos a tu lado me encanta estar contigo y pasar los días más hermosos que pude haber tenido eres mi linda compañía en todo momento  y aunque hoy cumples un añito más también es un año que estoy en tu vida te quiero mucho princesa");
+}
+</script></body>
+</html>
